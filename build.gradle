@@ -1,0 +1,31 @@
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.0.13'
+}
+
+group 'rms'
+version '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    // main class in Gradle 7+ should be the fully qualified class name
+    mainClass = 'ui.StudentUI'
+}
+
+javafx {
+    version = '21'
+    modules = [ 'javafx.controls' ]
+}
+
+tasks.withType(JavaExec) {
+    // ensure UTF-8 for consistent output
+    jvmArgs = ['-Dfile.encoding=UTF-8']
+}
